@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" class="experience ">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jharkhand - Experience Page</title>
+    <link rel="stylesheet" href="styling.css" />
+</head>
+
+<body>
+    <div class="navBar" id="navBar">
+        <img src="sharpen jharkhand logo.png" class="jharkhandLogo" onclick="scrollToTop()">
+        <div class="nav-links">
+            <div class="navItem">Destinations</div>
+            <div class="navItem">Experiences</div>
+            <div class="navItem">Gallery</div>
+            <div class="navItem">Plan Your Trip</div>
+            <div class="menuIcon"></div>
+        </div>
+    </div>
+    <section class="hero">
+    </section>
+    <section class="fixed-bg">
+        <div class="container">
+            <div class="section" data-id="chhau">
+                <img src="chhau.jpg" alt="chhau" />
+                <div class="text">
+                    <h2>Chhau Dance – Martial Grace in Motion</h2>
+                    <p>Where dance becomes a warrior’s tale</p>
+                    <button class="btn read-more">Read More</button>
+                </div>
+            </div>
+            <div class="section" data-id="paitkar">
+                <img src="paitkar.jpg" alt="paitkar" />
+                <div class="text">
+                    <h2>Paitkar Painting – Scrolls of Storytelling</h2>
+                    <p>Art that sings stories through colors.</p>
+                    <button class="btn read-more">Read More</button>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="section" data-id="nagpuri">
+                <img src="nagpuri.jpg" alt="nagpuri" />
+                <div class="text">
+                    <h2>Nagpuri Dance & Music – Beats of the Heartland</h2>
+                    <p>Every drumbeat tells a tribal tale.</p>
+                    <button class="btn read-more">Read More</button>
+                </div>
+            </div>
+            <div class="section" data-id="dokra">
+                <img src="dokra.webp" alt="dokra" />
+                <div class="text">
+                    <h2>Dokra Art – Metal Craft of Timeless Beauty</h2>
+                    <p>Where fire molds stories into metal.</p>
+                    <button class="btn read-more">Read More</button>
+                </div>
+            </div>
+
+            <div class="section" data-id="karma">
+                <img src="karma.jpg" alt="karma" />
+                <div class="text">
+                    <h2>Karma Festival & Dance – Celebration of Nature</h2>
+                    <p>Dance of devotion under the sacred tree.</p>
+                    <button class="btn read-more">Read More</button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    <div class="modal" id="modal">
+        <div class="panel">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+                <h3 id="modalTitle" style="margin:0">Title</h3>
+                <button class="close" id="modalClose">✕</button>
+            </div>
+            <p id="modalDesc">Description goes here...</p>
+        </div>
+    </div>
+
+    <script>
+        const DETAILS = {
+            chhau: { title: 'Chhau Dance – Martial Grace in Motion', desc: 'Chhau Dance of Jharkhand is a vibrant folk tradition blending martial arts, storytelling, and rhythmic movement. Dancers wear elaborate masks and colorful costumes, performing mythological tales and heroic battles. The vigorous steps, acrobatics, and dramatic expressions capture both strength and artistry, making it a unique cultural spectacle. Rooted in tribal traditions, this artform showcases courage, spirituality, and entertainment in one. Chhau isn’t just dance—it’s a living narrative of valor, performed during festivals like Chaitra Parva, leaving audiences mesmerized by its raw energy and cultural depth.'},
+
+            paitkar: { title: 'Paitkar Painting – Scrolls of Storytelling',desc:'Paitkar painting, often called the “scroll painting of Jharkhand,” is one of India’s oldest traditional artforms. Artists paint long scrolls narrating stories from epics like Mahabharata, Ramayana, and folklore. These scrolls are unrolled gradually, accompanied by songs, making the performance both visual and musical. Natural colors, handmade brushes, and bold strokes bring stories to life on canvas. Rooted in tribal communities, Paitkar is not just painting—it’s storytelling, tradition, and heritage rolled into one. This artform preserves oral history and connects generations, making it a rare cultural gem of Jharkhand.'},
+
+            nagpuri: { title: 'Nagpuri Dance & Music – Beats of the Heartland', desc: 'Nagpuri dance and music are integral to the cultural fabric of Jharkhand, especially among tribal communities. Performed during harvests, weddings, and festivals, these dances express joy, unity, and devotion. Traditional instruments like mandar, nagara, and flute create pulsating rhythms, while dancers move in vibrant costumes, forming graceful group patterns. The songs often celebrate nature, love, bravery, and social harmony. Simple yet captivating, Nagpuri dance is more than performance—it is community bonding, oral history, and collective celebration. Its energetic beats and soulful lyrics continue to define the cultural heartbeat of Jharkhand’s tribal life.' },
+
+            dokra: { title: 'Dokra Art – Metal Craft of Timeless Beauty', desc: 'Dokra is an ancient metal casting art practiced by tribal artisans of Jharkhand. Using the lost-wax technique, they craft figurines, jewelry, utensils, and ritual items that blend tradition with utility. Each piece reflects themes from folklore, tribal rituals, and daily life. The rustic charm, intricate detailing, and eco-friendly methods make Dokra world-renowned. What makes it unique is that no two pieces are ever identical, preserving individuality in every creation. Beyond craftsmanship, Dokra represents heritage, resilience, and artistic spirit, showcasing how tribal communities of Jharkhand turn molten metal into timeless artforms treasured worldwide.' },
+
+            karma: { title: 'Karma Festival & Dance – Celebration of Nature', desc: 'Karma is one of Jharkhand’s most vibrant cultural celebrations, deeply rooted in tribal traditions. Dedicated to the Karma tree, the festival symbolizes fertility, prosperity, and harmony with nature. Villagers, adorned in colorful attire, gather at night to sing and dance in circular formations around the sacred tree. The rhythmic beats of drums, accompanied by clapping and soulful songs, create a powerful aura of unity and joy. The dance reflects gratitude to nature and ancestors, while also strengthening community ties. Karma isn’t just a festival—it’s a living cultural identity, echoing Jharkhand’s spirit of devotion and togetherness.' }
+        };
+
+        const modal = document.getElementById('modal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalClose = document.getElementById('modalClose');
+
+        document.querySelectorAll('.read-more').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.closest('.section').dataset.id;
+                const d = DETAILS[id];
+                modalTitle.textContent = d.title;
+                modalDesc.textContent = d.desc;
+                modal.classList.add('open');
+            });
+        });
+
+        modalClose.addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open') });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open') });
+    </script>
+</body>
+
+</html>
